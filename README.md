@@ -102,6 +102,94 @@ links and search results keep working after the domain redirect.
 
 ---
 
+## Hosting: edit on KIT GitLab, deploy on GitHub Pages
+
+The setup uses **two platforms, each for what it's good at**:
+
+* **KIT GitLab** (`gitlab.kit.edu/kit/phi/willkelab/homepage`) is the home the
+  group edits — everyone already has a KIT login.
+* **GitHub Pages** serves the public site for free at `willkelab.com` — KIT
+  GitLab cannot host a public website itself.
+
+They're linked by **GitLab push mirroring**: every push to KIT GitLab is copied
+automatically to a GitHub repo, where a GitHub Actions workflow builds the site
+and publishes it to Pages. Group members only ever touch KIT GitLab.
+
+```
+group member ──push──▶ KIT GitLab ──auto-mirror──▶ GitHub ──Actions build──▶ Pages ──▶ willkelab.com
+```
+
+Two prepared files drive the GitHub side (they travel with the mirror):
+
+* `.github/workflows/deploy.yml` — GitHub Actions: runs `astro build` and
+  publishes `dist/` to Pages on every push to `main`.
+* `public/CNAME` — serves the site at `willkelab.com`.
+
+Deployment is **not** done by KIT GitLab CI, so the old `.gitlab-ci.yml` is not
+needed — remove it (`git rm .gitlab-ci.yml`).
+
+### One-time setup
+
+1. **Push the current state to KIT GitLab** (origin is already set to it):
+
+   ```bash
+   git rm .gitlab-ci.yml
+   git add -A
+   git commit -m "Add GitHub Pages deploy (Actions + CNAME); drop GitLab CI"
+   git push -u origin main          # requires your KIT login
+   ```
+
+2. **Create an empty GitHub repo** under the WillkeLab organisation (same org as
+   Spinfinity), named `homepage` — no README/license.
+
+3. **Create a GitHub access token** (github.com → Settings → Developer settings
+   → Personal access tokens) with **`repo` + `workflow`** scopes. Copy it.
+
+4. **Set up the mirror on KIT GitLab**: repo → *Settings → Repository →
+   Mirroring repositories* → *Add*:
+   * Git repository URL: `https://<your-github-username>@github.com/WillkeLab/homepage.git`
+   * Mirror direction: **Push**
+   * Password: the GitHub token from step 3
+   * Save, then hit *Update now* for the first sync.
+
+   From now on every push to KIT GitLab auto-syncs to GitHub.
+
+5. **Enable Pages on GitHub**: the GitHub repo → *Settings → Pages* → Source =
+   **GitHub Actions**. The first build runs automatically (Actions tab). You'll
+   get a live site at `willkelab.github.io` within a couple of minutes.
+
+6. **Point willkelab.com at GitHub Pages** (at the domain's DNS provider /
+   registrar — keep the domain, drop only SiteGround *hosting*):
+   * Four `A` records for apex `willkelab.com` →
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   * One `CNAME` record for `www` → `willkelab.github.io`
+
+   Then GitHub repo → *Settings → Pages → Custom domain* = `willkelab.com`, and
+   tick **Enforce HTTPS** once the certificate is issued (up to a few hours).
+
+### Everyday workflow for group members
+
+```bash
+git clone https://gitlab.kit.edu/kit/phi/willkelab/homepage.git
+cd homepage && npm install
+npm run dev                 # edit + live preview
+git add -A && git commit -m "…" && git push   # → mirrors to GitHub → redeploys
+```
+
+No one needs a GitHub account for day-to-day edits — only the one-time mirror
+token (step 3) touches GitHub.
+
+> If KIT GitLab has push-mirroring disabled by the admins, tell me and I'll swap
+> in a small `.gitlab-ci.yml` job that pushes to GitHub instead — same result.
+
+### Prefer a github.io address instead of willkelab.com?
+
+Remove `public/CNAME` and skip step 6; the site lives at
+`https://willkelab.github.io/homepage/` (set `base: '/homepage'` in
+`astro.config.mjs` unless the GitHub repo is named `willkelab.github.io`).
+
+---
+
 ## Deployment to SiteGround (interim setup, no WordPress)
 
 The site can run on the existing SiteGround hosting until KIT webspace is
