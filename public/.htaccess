@@ -1,0 +1,17 @@
+# WillkeLab static site — Apache config (works on SiteGround and KIT servers)
+
+# Serve the custom 404 page
+ErrorDocument 404 /404.html
+
+# Redirect old WordPress-only URLs that no longer exist to sensible places
+Redirect 301 /wp-admin /
+Redirect 301 /wp-login.php /
+
+# Basic caching for static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

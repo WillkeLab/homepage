@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import publications from '../data/publications.json';
+import funding from '../data/funding.json';
+
+const recentPubs = publications.slice(0, 6);
+---
+
+<Base title="Home">
+  <div
+    class="hero"
+    style="background-image: linear-gradient(100deg, rgba(10, 22, 36, 0.35) 0%, rgba(10, 22, 36, 0.12) 45%, rgba(10, 22, 36, 0) 70%), url('/images/home/stm-render.png'), url('/images/home/stm-render.jpg'); background-size: cover; background-position: center;"
+  >
+    <div class="container hero-content">
+      <h1>WillkeLab</h1>
+      <p class="subtitle">Quantum Systems on Surfaces</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Welcome to our Lab</h2>
+      <div class="split">
+        <div>
+          <p class="lead" style="text-align: left;">
+            Our research activities are focused on atomic and molecular quantum
+            systems on surfaces. In particular, we are interested in their
+            magnetic (spin) properties for quantum applications.
+          </p>
+          <p>
+            The laboratory was established in 2020 through an Emmy Noether
+            research grant and expanded with an ERC Starting Grant
+            (<strong>ATOMQUANT</strong>) in 2024. We are located at the
+            Physikalisches Institut of the Karlsruhe Institute of Technology
+            (KIT) in Baden-Württemberg, Germany.
+          </p>
+          <p><a class="btn" href="/join-our-team/">Join our team</a></p>
+        </div>
+        <figure style="margin: 0;">
+          <img src="/images/home/lab.png" alt="The WillkeLab laboratory at KIT with its scanning probe microscopes" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Our laboratory at KIT
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Mission Statement</h2>
+      <p class="lead">
+        We are excited to dive into the world of atoms and molecules, uncovering
+        the mysteries of the nanoworld. In a diverse but like-minded team, we
+        embrace the challenge of exploring and using the smallest building
+        blocks of condensed matter. Our work with atoms and molecules advances
+        our understanding of atomic structures, magnetism, quantum science and
+        technology. This drives us to continuously innovate and refine our
+        instrumentations with a focus on scanning probe microscopy.
+      </p>
+      <p class="lead" style="margin-top: 1.2rem;">
+        <em>“It's the little things in life that matter.”</em> ⚛️🔬👀
+      </p>
+      <figure style="margin: 2.5rem auto 0; max-width: 640px;">
+        <img src="/images/home/ybpc2-self-assembly.png" alt="Self-assembly of ytterbium bis-phthalocyanine molecules on a silver surface" style="border-radius: var(--radius); box-shadow: var(--shadow);" onerror="this.parentElement.style.display='none'" />
+        <figcaption>
+          Self-assembly of ytterbium bis-phthalocyanine molecules on a silver surface
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Recent Publications</h2>
+      <div class="grid cols-3">
+        {recentPubs.map((pub) => <PublicationCard pub={pub} />)}
+      </div>
+      <p style="text-align: center; margin-top: 2rem;">
+        <a class="btn" href="/publications/">All publications</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Our Funding</h2>
+      <div class="funding-logos">
+        {funding.map((f) => (
+          <img src={f.logo} alt={f.name} title={f.name} loading="lazy" onerror="this.style.display='none'" />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

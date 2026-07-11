@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import software from '../data/software.json';
+---
+
+<Base title="Software & Tools" description="Open-source software and simulation tools developed by the WillkeLab at KIT.">
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">Software &amp; Tools</h1>
+      <p class="lead">
+        Alongside our experiments, we develop open-source software for modelling
+        and understanding quantum spin systems on surfaces. These tools are
+        freely available to the community — contributions and feedback are
+        welcome.
+      </p>
+
+      <div style="margin-top: 3rem; display: flex; flex-direction: column; gap: 2.5rem;">
+        {software.map((tool) => (
+          <article class="tool-card">
+            <div class="tool-logo">
+              <img src={tool.logo} alt={`${tool.name} logo`} onerror="this.style.display='none'" />
+            </div>
+            <div class="tool-body">
+              <h2 style="margin: 0 0 0.3rem;">{tool.name}</h2>
+              <p class="tool-tagline">{tool.tagline}</p>
+              <p>{tool.description}</p>
+              {tool.meta && <p class="tool-meta">{tool.meta}</p>}
+              <div class="tool-links">
+                {tool.links.map((l) => (
+                  <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

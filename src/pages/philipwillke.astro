@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+
+const cv = [
+  { years: '2022 – current', text: 'Tenure-Track Professor (W1), Physikalisches Institut, Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany' },
+  { years: '2020 – current', text: 'Research Group Leader in the Emmy-Noether Program of the German Science Foundation (DFG), Karlsruhe Institute of Technology, Physikalisches Institut, Karlsruhe, Germany' },
+  { years: '2018 – 2020', text: 'Postdoctoral Researcher and Feodor-Lynen Fellow, IBS Center for Quantum Nanoscience and Ewha Womans University, Seoul, South Korea (Advisors: Prof. Andreas Heinrich, Prof. Taeyoung Choi)' },
+  { years: '2017 – 2018', text: 'Postdoctoral Researcher, IBM Almaden Research Center, CA, USA (Advisors: Christopher Lutz, Prof. Andreas Heinrich)' },
+  { years: '2013 – 2017', text: 'PhD at Georg-August-Universität Göttingen (summa cum laude), Scanning Tunneling Microscopy group (Advisor: PD Dr. Martin Wenderoth)' },
+  { years: '2011 – 2012', text: 'General Visiting Student at Peking University, PR China — studying Chinese and Physics' },
+  { years: '2008 – 2013', text: 'Bachelor and Master of Science in Physics at Georg-August-Universität Göttingen, focus on Solid State and Material Physics' }
+];
+
+const awards = [
+  { years: '2022', text: 'Young Scientist of the Year (Nachwuchswissenschaftler des Jahres) 2022, awarded by academics.de and the German Association of University Professors and Lecturers (DHV)', link: 'https://www.forschung-und-lehre.de/karriere/philip-willke-erhaelt-nachwuchspreis-4364' },
+  { years: '2022', text: 'Gaede Prize 2022, awarded by the German Physical Society (DPG)', link: 'https://www.dpg-physik.de/auszeichnungen/dpg-preise/gaede-preis/preistraeger' },
+  { years: '2022', text: 'Gerhard-Ertl Young Investigator Award 2022, awarded by the German Physical Society (DPG), Surface Science division' },
+  { years: '2016', text: '2nd place, German science slam championship, Darmstadt (12/2016)' },
+  { years: '2012', text: 'Science Award of Lower Saxony 2012, student category (Niedersächsischer Wissenschaftspreis 2012)' }
+];
+
+const scholarships = [
+  { years: '2018 – 2019', text: 'Feodor-Lynen scholarship of the Alexander von Humboldt Foundation' },
+  { years: '2011 – 2012', text: 'Fellow of the Chinese Scholarship Council' },
+  { years: '2011 – 2013', text: 'German National Academic Foundation (Studienstiftung des deutschen Volkes)' },
+  { years: '2010 – 2013', text: 'Fellow of the Konrad Adenauer Foundation' }
+];
+---
+
+<Base title="Philip Willke" description="Curriculum vitae and contact information of TT-Prof. Dr. Philip Willke, head of the WillkeLab at KIT.">
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">TT-Prof. Dr. Philip Willke</h1>
+      <div class="pi-block">
+        <div>
+          <img src="/images/team/philip-willke.png" alt="Portrait of Philip Willke" onerror="this.style.display='none'" />
+          <SocialIcons
+            email="philip.willke@kit.edu"
+            orcid="https://orcid.org/0000-0002-7215-8419"
+            researchgate="https://www.researchgate.net/profile/Philip-Willke"
+            scholar="https://scholar.google.com/citations?user=ka2MxboAAAAJ&hl=de"
+            linkedin="https://www.linkedin.com/in/tt-prof-dr-philip-willke-711384155/"
+            x="https://x.com/WillkePhilip"
+            align="left"
+          />
+        </div>
+        <div>
+          <h3 style="margin-top: 0;">University Address</h3>
+          <p>
+            Physikalisches Institut<br />
+            Karlsruhe Institute of Technology<br />
+            Wolfgang-Gaede-Straße 1<br />
+            76131 Karlsruhe, Germany
+          </p>
+          <p>
+            Building: 30.23 &nbsp;|&nbsp; Office: 2.06<br />
+            Labs: 30.25, rooms −103/−105
+          </p>
+          <h3>Contact</h3>
+          <p>
+            <a href="mailto:philip.willke@kit.edu">philip.willke@kit.edu</a><br />
+            +49 721 608 43512
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Curriculum Vitae</h2>
+      <dl class="cv-list">
+        {cv.map((item) => (
+          <>
+            <dt>{item.years}</dt>
+            <dd>{item.text}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Awards</h2>
+      <dl class="cv-list">
+        {awards.map((item) => (
+          <>
+            <dt>{item.years}</dt>
+            <dd>
+              {item.text}
+              {item.link && <> — <a href={item.link} target="_blank" rel="noopener">more ↗</a></>}
+            </dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Scholarships</h2>
+      <dl class="cv-list">
+        {scholarships.map((item) => (
+          <>
+            <dt>{item.years}</dt>
+            <dd>{item.text}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Base>

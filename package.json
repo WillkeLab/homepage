@@ -1,0 +1,15 @@
+{
+  "name": "willkelab-site",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "WillkeLab - Quantum Systems on Surfaces. Static website of the Willke research group at KIT.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-assets": "node scripts/fetch-assets.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

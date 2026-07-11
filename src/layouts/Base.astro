@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'WillkeLab — Quantum Systems on Surfaces. Research group of Prof. Philip Willke at the Physikalisches Institut, Karlsruhe Institute of Technology (KIT).' } = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/our-team/', label: 'Our Team' },
+  { href: '/publications/', label: 'Publications' },
+  { href: '/software-tools/', label: 'Software & Tools' },
+  { href: '/media-outreach/', label: 'Media & Outreach' },
+  { href: '/join-our-team/', label: 'Join us!' }
+];
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') + '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} – WillkeLab</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a href="/" class="brand">
+          <img src="/images/logo.png" alt="WillkeLab — Quantum Systems on Surfaces" />
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
+        <nav class="main-nav">
+          <ul>
+            {navItems.map((item) => (
+              <li>
+                <a href={item.href} class={currentPath === item.href ? 'active' : ''}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="footer-brand">
+          WillkeLab
+          <span>Quantum Systems on Surfaces</span>
+        </div>
+        <div>
+          Physikalisches Institut, Karlsruhe Institute of Technology (KIT)<br />
+          <a href="mailto:philip.willke@kit.edu">philip.willke@kit.edu</a>
+        </div>
+        <div>© {new Date().getFullYear()} WillkeLab. All rights reserved.</div>
+      </div>
+    </footer>
+  </body>
+</html>

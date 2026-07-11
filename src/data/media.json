@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Colloquium Talk — Quantum Coherent Spin Control",
+    "description": "An invited colloquium talk on combining electron spin resonance with scanning tunneling microscopy for coherent control and interrogation of spins on surfaces: the principles of the technique, its applications at the nanoscale, and its contributions to quantum science.",
+    "type": "video",
+    "youtube": "https://www.youtube.com/watch?v=AdMGH_dCrjE"
+  },
+  {
+    "title": "Oberflächliche Quantenkontrolle — Vakuum in Forschung und Praxis (2022)",
+    "description": "A German-language feature article explaining the resonant excitation of single atomic spins in the scanning tunneling microscope, bridging advanced experimental physics and its broader scientific context.",
+    "type": "article",
+    "image": "/images/media/oberflaechliche-quantenkontrolle.png",
+    "pdf": "/files/vakuum-forschung-praxis-2022-quantenkontrolle.pdf",
+    "link": "https://onlinelibrary.wiley.com/doi/full/10.1002/vipr.202200796"
+  },
+  {
+    "title": "Young Scientist of the Year — Featured Video",
+    "description": "The \"Nachwuchswissenschaftler des Jahres\" award of the German Association of University Professors and Lecturers (Deutscher Hochschulverband), recognizing early-career researchers in solid-state and quantum physics.",
+    "type": "video",
+    "youtube": "https://www.youtube.com/watch?v=57I1ISoHrnQ"
+  },
+  {
+    "title": "World's First MRI of a Single Atom — Seeker Feature",
+    "description": "A 2019 milestone achieved with IBM Research and the Center for Quantum Nanoscience: using a scanning tunneling microscope to map the magnetic field of individual atoms with sub-ångström resolution — over a hundred times finer than traditional MRI.",
+    "type": "video",
+    "youtube": "https://www.youtube.com/watch?v=pjiD0FrUNN8"
+  },
+  {
+    "title": "How to Move an Atom",
+    "description": "An outreach video demonstrating how the scanning tunneling microscope can manipulate individual atoms to build custom quantum systems.",
+    "type": "video",
+    "youtube": "https://www.youtube.com/watch?v=bYwhLaocf68"
+  },
+  {
+    "title": "Detecting Single Atom Nuclear Spins",
+    "description": "Explaining hyperfine interactions and the techniques used to resolve both electron and nuclear spins of individual atoms, connecting to the single-atom MRI work.",
+    "type": "video",
+    "youtube": "https://www.youtube.com/watch?v=GdpTbi4vP9I"
+  }
+]

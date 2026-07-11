@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import TeamMember from '../components/TeamMember.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import team from '../data/team.json';
+
+const pi = team.sections.find((s) => s.heading === 'Group Leader')?.members[0];
+const otherSections = team.sections.filter((s) => s.heading !== 'Group Leader');
+---
+
+<Base title="Our Team">
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">Our Team</h1>
+      <p class="lead">{team.intro}</p>
+      <figure style="margin: 2.5rem 0 0;">
+        <img src={team.groupPicture} alt="WillkeLab group picture" style="border-radius: var(--radius); box-shadow: var(--shadow);" onerror="this.parentElement.style.display='none'" />
+      </figure>
+    </div>
+  </section>
+
+  {pi && (
+    <section class="alt">
+      <div class="container">
+        <h2 class="section-title">Group Leader</h2>
+        <div class="pi-block">
+          <img src={pi.photo} alt={`Portrait of ${pi.name}`} onerror="this.style.display='none'" />
+          <div>
+            <h3 style="margin-top: 0; font-size: 1.4rem;">{pi.name}</h3>
+            <p>{pi.bio}</p>
+            <SocialIcons
+              email={pi.email}
+              orcid={pi.orcid}
+              researchgate={pi.researchgate}
+              scholar={pi.scholar}
+              linkedin={pi.linkedin}
+              x={pi.x}
+              align="left"
+            />
+            <p style="margin-top: 1rem;">
+              {pi.phone}<br />
+              <a class="btn" href={pi.page} style="margin-top: 0.8rem;">Full CV &amp; contact</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {otherSections.map((section, i) => (
+    <section class={i % 2 === 1 ? 'alt' : ''}>
+      <div class="container">
+        <h2 class="section-title">{section.heading}</h2>
+        <div class="grid cols-4">
+          {section.members.map((member) => <TeamMember member={member} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

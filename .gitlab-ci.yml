@@ -1,0 +1,48 @@
+# GitLab CI/CD pipeline: build the Astro site and deploy it to a KIT web server
+# via SSH/rsync on every push to "main".
+#
+# Based on the approach of the official KIT pages templates:
+#   https://docs.gitlab.kit.edu/en/kit-gitlab-pages/
+#   https://gitlab.kit.edu/kit/gitlab/open-projects/kit-pages-gitlab-integration/kit-pages-html-example
+# (Check that template's README for the KIT-specific SSH setup and adapt the
+#  deploy job below if your web server admin recommends a different mechanism.)
+#
+# Required CI/CD variables (Settings -> CI/CD -> Variables in your GitLab project):
+#   DEPLOY_HOST      e.g. "phiwww.phi.kit.edu" (ask your institute webmaster)
+#   DEPLOY_USER      SSH user on the web server
+#   DEPLOY_PATH      target directory, e.g. "/home/willke/public_html/" or the
+#                    document root of the virtual web server
+#   SSH_PRIVATE_KEY  private key of a dedicated deploy key pair (type: File or
+#                    Variable, protected + masked). The matching public key goes
+#                    into ~/.ssh/authorized_keys on the web server.
+
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  image: node:22
+  script:
+    - npm ci || npm install
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+  script:
+    - rsync -avz --delete dist/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+  environment:
+    name: production

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import media from '../data/media.json';
+
+function youtubeId(url) {
+  const m = url?.match(/[?&]v=([\w-]+)/);
+  return m ? m[1] : null;
+}
+---
+
+<Base title="Media & Outreach">
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">Media &amp; Outreach</h1>
+      <p class="lead">
+        Talks, videos and articles about our research — from colloquium lectures
+        to popular-science features.
+      </p>
+
+      <div class="grid cols-2" style="margin-top: 2.5rem;">
+        {media.map((item) => (
+          <article class="card">
+            {item.type === 'video' && youtubeId(item.youtube) && (
+              <div class="video-embed">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId(item.youtube)}`}
+                  title={item.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                />
+              </div>
+            )}
+            {item.type === 'article' && item.image && (
+              <a href={item.pdf ?? item.link} target="_blank" rel="noopener">
+                <img class="thumb" src={item.image} alt={item.title} loading="lazy" onerror="this.style.display='none'" />
+              </a>
+            )}
+            <div class="card-body">
+              <h3>{item.title}</h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">{item.description}</p>
+              <div class="links" style="display: flex; gap: 1rem; font-size: 0.9rem;">
+                {item.youtube && <a href={item.youtube} target="_blank" rel="noopener">Watch on YouTube ↗</a>}
+                {item.pdf && <a href={item.pdf} target="_blank" rel="noopener">PDF</a>}
+                {item.link && <a href={item.link} target="_blank" rel="noopener">Publisher ↗</a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

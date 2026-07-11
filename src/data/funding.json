@@ -1,0 +1,10 @@
+[
+  { "name": "European Research Council (ERC Starting Grant ATOMQUANT)", "logo": "/images/funding/erc.png" },
+  { "name": "Emmy Noether Programme (DFG)", "logo": "/images/funding/emmy-noether.png" },
+  { "name": "Karlsruhe Institute of Technology", "logo": "/images/funding/kit.png" },
+  { "name": "Baden-Württemberg Stiftung", "logo": "/images/funding/bw-stiftung.png" },
+  { "name": "Helmholtz Association", "logo": "/images/funding/helmholtz.png" },
+  { "name": "Deutsche Börse Stiftung", "logo": "/images/funding/db-stiftung.png" },
+  { "name": "IQST — Integrated Quantum Science and Technology", "logo": "/images/funding/iqst.png" },
+  { "name": "Volkswagen Stiftung", "logo": "/images/funding/vw-stiftung.png" }
+]

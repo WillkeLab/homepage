@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import publications from '../data/publications.json';
+
+// Group by year, newest first
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+---
+
+<Base title="Publications">
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">Publications</h1>
+      {years.map((year) => (
+        <div style="margin-bottom: 3rem;">
+          <h2 style="border-bottom: 2px solid var(--color-border); padding-bottom: 0.4rem;">{year}</h2>
+          <div class="grid cols-3" style="margin-top: 1.4rem;">
+            {publications
+              .filter((p) => p.year === year)
+              .map((pub) => <PublicationCard pub={pub} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

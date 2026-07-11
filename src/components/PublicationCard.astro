@@ -1,0 +1,31 @@
+---
+interface Props {
+  pub: {
+    title: string;
+    authors: string;
+    reference: string;
+    doi?: string;
+    arxiv?: string;
+    image?: string;
+  };
+}
+const { pub } = Astro.props;
+const mainLink = pub.doi ?? pub.arxiv;
+---
+
+<article class="card pub-card">
+  {pub.image && (
+    <a href={mainLink} target="_blank" rel="noopener">
+      <img class="thumb" src={pub.image} alt={`Figure from: ${pub.title}`} loading="lazy" onerror="this.style.display='none'" />
+    </a>
+  )}
+  <div class="card-body">
+    <h3><a href={mainLink} target="_blank" rel="noopener">{pub.title}</a></h3>
+    <p class="authors">{pub.authors}</p>
+    <p class="ref">{pub.reference}</p>
+    <div class="links">
+      {pub.doi && <a href={pub.doi} target="_blank" rel="noopener">Journal ↗</a>}
+      {pub.arxiv && <a href={pub.arxiv} target="_blank" rel="noopener">arXiv ↗</a>}
+    </div>
+  </div>
+</article>
