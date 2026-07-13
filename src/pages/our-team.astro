@@ -30,6 +30,7 @@ const otherSections = team.sections.filter((s) => s.heading !== 'Group Leader');
             <p>{pi.bio}</p>
             <SocialIcons
               email={pi.email}
+              phone={pi.phone}
               orcid={pi.orcid}
               researchgate={pi.researchgate}
               scholar={pi.scholar}
@@ -38,8 +39,7 @@ const otherSections = team.sections.filter((s) => s.heading !== 'Group Leader');
               align="left"
             />
             <p style="margin-top: 1rem;">
-              {pi.phone}<br />
-              <a class="btn" href={pi.page} style="margin-top: 0.8rem;">Full CV &amp; contact</a>
+              <a class="btn" href={pi.page}>Full CV &amp; contact</a>
             </p>
           </div>
         </div>

@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Research" description="Research of the WillkeLab at KIT: electron spin resonance in the scanning tunneling microscope (ESR-STM), quantum sensing, single-atom nuclear spins, and coherent control of atomic and molecular spins on surfaces.">
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">Research</h1>
+      <p class="lead">
+        We explore and control quantum spin systems at the ultimate size limit —
+        individual atoms and molecules on surfaces — by combining electron spin
+        resonance (ESR) with scanning tunneling microscopy (STM). The sections
+        below introduce the technique and the research directions it enables.
+      </p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Single-Atom Electron Spin Resonance</h2>
+      <p>
+        In 2015, ESR on individual magnetic atoms on surfaces was implemented in
+        a scanning tunneling microscope for the first time
+        [<a href="https://doi.org/10.1126/science.aad8038" target="_blank" rel="noopener">Baumann <em>et al.</em>, Science 350 (2015)</a>],
+        a major step towards quantum-coherent control of single spins.
+      </p>
+      <p>
+        A single magnetic atom is placed on a thin insulating film of magnesium
+        oxide (MgO) and imaged by STM at low temperature (~1&nbsp;K) in
+        ultra-high vacuum. The MgO film decouples the atomic spin from the
+        conduction electrons of the silver substrate underneath, protecting its
+        magnetic properties. The spin states |0⟩ and |1⟩ of the atom are
+        Zeeman-split by an external magnetic field. To perform ESR, a
+        radiofrequency (RF) voltage applied to the STM junction coherently
+        drives the spin, and the change in state population at the resonance
+        frequency f₀ is detected through a spin-polarized tip that acts as an
+        atomic-scale spin filter. Notably, this technique exceeds the energy
+        resolution of conventional STM spectroscopy by roughly a factor of
+        1000, reaching ~10&nbsp;neV
+        [<a href="https://doi.org/10.1126/sciadv.aaq1543" target="_blank" rel="noopener">Willke <em>et al.</em>, Sci. Adv. 4 (2018)</a>].
+      </p>
+      <figure class="research-fig">
+        <img src="/images/research/esr-stm-setup.png" alt="Schematic of single-atom electron spin resonance in an STM and ESR spectrum" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        <figcaption>
+          <strong>Fig. 1</strong> — Single-atom ESR. Magnetic atoms are deposited
+          on bilayer MgO on a silver crystal; a radiofrequency voltage
+          V<sub>RF</sub> added to the junction drives the Zeeman-split spin, and
+          the resonance appears as a change ΔI in the spin-polarized tunnel
+          current.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Quantum Sensing</h2>
+      <p>
+        As in conventional ESR, the atom's resonance frequency f₀ is sensitive
+        to any local magnetic field — so a single atom can serve as a quantum
+        sensor for its magnetic environment. The combination of energy and
+        spatial resolution of ESR-STM makes it possible to measure the weak
+        magnetic dipole–dipole interaction between individual atoms
+        [<a href="https://www.nature.com/articles/nnano.2017.18" target="_blank" rel="noopener">Choi <em>et al.</em>, Nat. Nanotechnol. 12 (2017)</a>]:
+        an ESR spectrum of a sensor atom splits into two peaks that reflect the
+        two spin states of a nearby target atom, and distance-dependent
+        measurements follow the r⁻³ law of dipolar coupling. This determines
+        magnetic moments with a precision better than 0.01&nbsp;μ<sub>B</sub>
+        and revealed, for single holmium atoms, spin lifetimes of several hours
+        [<a href="https://doi.org/10.1038/nature21371" target="_blank" rel="noopener">Natterer <em>et al.</em>, Nature 543 (2017)</a>].
+        At separations below ~1&nbsp;nm, exchange interaction takes over
+        [<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.227206" target="_blank" rel="noopener">Yang <em>et al.</em>, PRL 119 (2017)</a>].
+      </p>
+      <p>
+        The magnetic STM tip itself also interacts with the atomic spin,
+        shifting f₀ with tip position. Turning this around establishes magnetic
+        resonance imaging (MRI) on the atomic scale
+        [<a href="https://doi.org/10.1038/s41567-019-0573-x" target="_blank" rel="noopener">Willke <em>et al.</em>, Nat. Phys. 15 (2019)</a>]
+        — mapping the 3D magnetic interaction between a surface spin and the
+        tip with a spatial resolution one to two orders of magnitude beyond
+        other scanning-field-gradient techniques.
+      </p>
+      <figure class="research-fig">
+        <img src="/images/research/quantum-sensing.png" alt="Single atom as a quantum sensor and ESR spectrum with dipolar splitting" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        <figcaption>
+          <strong>Fig. 2</strong> — A single Fe atom as a quantum sensor: the
+          dipolar field of a nearby target atom splits the sensor's ESR line by
+          Δf, encoding the target's spin state and magnetic moment.
+        </figcaption>
+      </figure>
+      <figure class="research-fig">
+        <img src="/images/research/single-atom-mri.png" alt="Magnetic resonance imaging of a single atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        <figcaption>
+          <strong>Fig. 3</strong> — Atomic-scale MRI: STM topography of a single
+          Ti atom (left) and the spatially resolved ESR signal (right)
+          highlighting the resonant interaction with the magnetic tip.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Single-Atom Nuclear Spins</h2>
+      <p>
+        The energy resolution of ESR-STM even resolves the hyperfine coupling of
+        individual atoms
+        [<a href="https://doi.org/10.1126/science.aat7047" target="_blank" rel="noopener">Willke <em>et al.</em>, Science 362 (2018)</a>] —
+        the first detection of single-atom nuclear spins in an STM, making it
+        possible to distinguish isotopes atom by atom. The hyperfine spectrum
+        depends on the atomic-scale environment: moving an atom to a different
+        binding site on MgO changes its spectrum, giving access to
+        position-dependent information about the electronic ground state.
+        Moreover, the spin-polarized tunnel current can pump the nuclear spin
+        via spin-transfer torque, initializing it far from thermal equilibrium
+        [<a href="https://doi.org/10.1038/s41565-018-0296-7" target="_blank" rel="noopener">Yang <em>et al.</em>, Nat. Nanotechnol. 13 (2018)</a>].
+      </p>
+      <figure class="research-fig">
+        <img src="/images/research/hyperfine.png" alt="Hyperfine spectra of individual titanium isotopes and nuclear spin pumping in copper" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        <figcaption>
+          <strong>Fig. 4</strong> — Hyperfine interaction of single atoms:
+          distinct ESR multiplets for ⁴⁸Ti (I = 0), ⁴⁷Ti (I = 5/2) and ⁴⁹Ti
+          (I = 7/2), and current-induced nuclear polarization of a single Cu
+          atom.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Coherent Spin Manipulation</h2>
+      <p>
+        Using pulsed ESR, single atomic spins can be manipulated coherently:
+        Rabi oscillations demonstrate coherent driving of the electron spin,
+        and Hahn-echo measurements yield phase coherence times of ~200&nbsp;ns,
+        limited mostly by nearby tunneling electrons
+        [<a href="https://doi.org/10.1126/science.aay6779" target="_blank" rel="noopener">Yang <em>et al.</em>, Science 366 (2019)</a>;
+        <a href="https://doi.org/10.1126/sciadv.aaq1543" target="_blank" rel="noopener">Willke <em>et al.</em>, Sci. Adv. 4 (2018)</a>].
+      </p>
+      <figure class="research-fig">
+        <img src="/images/research/coherent-manipulation.png" alt="Rabi oscillations and Hahn echo measurements on a single atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        <figcaption>
+          <strong>Fig. 5</strong> — Coherent control: Rabi oscillations of a
+          single Ti spin for different RF amplitudes, and Hahn-echo sequence
+          with the corresponding trajectory on the Bloch sphere.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Current Directions</h2>
+      <p>
+        Building on these techniques, our group at KIT extends quantum-coherent
+        control from single atoms to <strong>molecular spins</strong> — such as
+        electrically controlled molecular spin switches and on-surface
+        molecular ferrimagnets — and to <strong>spin defects in
+        two-dimensional semiconductors</strong>. Within the ERC Starting Grant
+        <em>ATOMQUANT</em>, we develop these atomic-scale platforms towards
+        applications in quantum sensing and quantum information. See our
+        <a href="/publications/">publications</a> for the latest results, and
+        <a href="/join-our-team/">join us</a> if you want to be part of it.
+      </p>
+    </div>
+  </section>
+</Base>

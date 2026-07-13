@@ -28,12 +28,12 @@ const { member } = Astro.props;
     {member.role && <p class="role">{member.role}</p>}
     <SocialIcons
       email={member.email}
+      phone={member.phone}
       orcid={member.orcid}
       researchgate={member.researchgate}
       scholar={member.scholar}
       linkedin={member.linkedin}
       x={member.x}
     />
-    {member.phone && <p class="contact">{member.phone}</p>}
   </div>
 </article>

@@ -1,6 +1,6 @@
 {
-  "intro": "Since our start in 2020, our group at the Physikalische Institut at KIT has been steadily growing. As of 2026, we include 1 PI, 3 Postdoctoral Researchers, 6 PhD students and 3 Master students.",
-  "groupPicture": "/images/team/group-picture.png",
+  "intro": "Since our start in 2020, our group at the Physikalische Institut at KIT has been steadily growing. As of 2026, we include 1 PI, 3 Postdoctoral Researchers, 5 PhD students and 3 Master students.",
+  "groupPicture": "/images/team/group-picture-2026.jpg",
   "sections": [
     {
       "heading": "Group Leader",
@@ -8,7 +8,7 @@
         {
           "name": "TT-Prof. Dr. Philip Willke",
           "role": "Principal Investigator",
-          "photo": "/images/team/philip-willke.png",
+          "photo": "/images/team/philip-willke.jpg",
           "email": "philip.willke@kit.edu",
           "phone": "+49 721 608 43512",
           "page": "/philipwillke/",
@@ -50,7 +50,6 @@
     {
       "heading": "Doctoral Researchers",
       "members": [
-        { "name": "Máté Stark", "photo": "/images/team/mate-stark.png", "email": "mate.stark@kit.edu" },
         {
           "name": "Paul Greule",
           "photo": "/images/team/paul-greule.jpg",
@@ -59,18 +58,46 @@
           "orcid": "https://orcid.org/0009-0002-7022-4109",
           "linkedin": "https://www.linkedin.com/in/paul-greule-274257293/"
         },
-        { "name": "Jonas Arnold", "photo": "/images/team/jonas-arnold.png", "email": "jonas.arnold@kit.edu" },
-        { "name": "Luise Renz", "photo": "/images/team/luise-renz.png", "email": "luise.renz@kit.edu" },
-        { "name": "Lovis Hardeweg", "photo": "/images/team/lovis-hardeweg.jpg", "email": "lovis.hardeweg@kit.edu" },
-        { "name": "Johanna Matusche", "photo": "/images/team/johanna-matusche.jpeg", "email": "johanna.matusche@kit.edu" }
+        {
+          "name": "Jonas Arnold",
+          "photo": "/images/team/jonas-arnold.png",
+          "email": "jonas.arnold@kit.edu"
+        },
+        {
+          "name": "Luise Renz",
+          "photo": "/images/team/luise-renz.png",
+          "email": "luise.renz@kit.edu"
+        },
+        {
+          "name": "Lovis Hardeweg",
+          "photo": "/images/team/lovis-hardeweg.jpg",
+          "email": "lovis.hardeweg@kit.edu"
+        },
+        {
+          "name": "Johanna Matusche",
+          "photo": "/images/team/johanna-matusche.jpeg",
+          "email": "johanna.matusche@kit.edu"
+        }
       ]
     },
     {
       "heading": "Master Students",
       "members": [
-        { "name": "Naomi Remmlinger", "photo": "/images/team/naomi-remmlinger.jpg", "email": "naomi.remmlinger@student.kit.edu" },
-        { "name": "Leon Schmidt", "photo": "/images/team/leon-schmidt.jpg", "email": "leon.schmidt@student.kit.edu" },
-        { "name": "Alexandra Mohrs", "photo": "/images/team/alexandra-mohrs.jpeg", "email": "alexandra.mohrs@student.kit.edu" }
+        {
+          "name": "Naomi Remmlinger",
+          "photo": "/images/team/naomi-remmlinger.jpg",
+          "email": "naomi.remmlinger@student.kit.edu"
+        },
+        {
+          "name": "Leon Schmidt",
+          "photo": "/images/team/leon-schmidt.jpg",
+          "email": "leon.schmidt@student.kit.edu"
+        },
+        {
+          "name": "Alexandra Mohrs",
+          "photo": "/images/team/alexandra-mohrs.jpeg",
+          "email": "alexandra.mohrs@student.kit.edu"
+        }
       ]
     },
     {
@@ -79,12 +106,21 @@
         {
           "name": "Dr. Kwan Ho Au-Yeung",
           "role": "Postdoctoral Researcher",
-          "photo": "/images/team/kwan-ho-au-yeung.png",
+          "photo": "/images/team/kwan-ho-au-yeung.jpg",
           "researchgate": "https://www.researchgate.net/profile/Kwan-Ho-Au-Yeung-2",
           "orcid": "https://orcid.org/0000-0003-2953-7955",
           "linkedin": "https://www.linkedin.com/in/kwan-ho-au-yeung"
         },
-        { "name": "Adrian Seiler", "role": "Master student", "photo": "/images/team/adrian-seiler.jpg" }
+        {
+          "name": "Máté Stark",
+          "role": "Doctoral Researcher",
+          "photo": "/images/team/mate-stark.png"
+        },
+        {
+          "name": "Adrian Seiler",
+          "role": "Master student",
+          "photo": "/images/team/adrian-seiler.jpg"
+        }
       ]
     }
   ]

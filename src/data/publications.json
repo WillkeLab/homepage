@@ -7,7 +7,7 @@
     "year": 2026,
     "doi": "https://doi.org/10.1038/s41567-026-03353-w",
     "arxiv": "https://arxiv.org/abs/2507.13699",
-    "image": "/images/publications/exchange-mediated-spin-electric.png"
+    "image": "/images/publications/exchange-mediated-spin-electric.jpg"
   },
   {
     "title": "Electrical Spin Pumping in Exchange-coupled Molecules",
@@ -16,7 +16,7 @@
     "reference": "arXiv (2026)",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2605.06450",
-    "image": "/images/publications/electrical-spin-pumping.png"
+    "image": "/images/publications/electrical-spin-pumping.jpg"
   },
   {
     "title": "On the interpretation of Hahn echo measurements in electron spin resonance scanning tunneling microscopy",
@@ -101,7 +101,7 @@
     "reference": "Nature Chemistry 14, 59–65 (2022)",
     "year": 2022,
     "doi": "https://doi.org/10.1038/s41557-021-00827-7",
-    "image": "/images/publications/fepc-esr.png"
+    "image": "/images/publications/fepc-esr.jpg"
   },
   {
     "title": "Experimental determination of a single atom ground state orbital through hyperfine anisotropy",
@@ -120,7 +120,7 @@
     "reference": "ACS Nano 15(11), 17959–17965 (2021)",
     "year": 2021,
     "doi": "https://doi.org/10.1021/acsnano.1c06394",
-    "image": "/images/publications/coherent-spin-control-molecules.png"
+    "image": "/images/publications/coherent-spin-control-molecules.jpg"
   },
   {
     "title": "Engineering atomic-scale magnetic fields by dysprosium single atom magnets",
@@ -193,7 +193,7 @@
     "reference": "Science 362, 336–339 (2018)",
     "year": 2018,
     "doi": "https://doi.org/10.1126/science.aat7047",
-    "image": "/images/publications/hyperfine-interaction.png"
+    "image": "/images/publications/hyperfine-interaction.jpg"
   },
   {
     "title": "Electrically controlled nuclear polarization of individual atoms",

@@ -83,6 +83,13 @@ const ASSETS = {
   'images/media/oberflaechliche-quantenkontrolle.png': 'https://willkelab.com/wp-content/uploads/2025/12/OberflaechlicheQuantenkontrolle.png',
   'files/vakuum-forschung-praxis-2022-quantenkontrolle.pdf': 'https://willkelab.com/wp-content/uploads/2025/12/Vak-Forsch-Prax-2022-Willke-Oberfl-chliche-Quantenkontrolle.pdf',
 
+  // ---- Research page figures (from the old PHI institute page) -------------
+  'images/research/esr-stm-setup.png': 'https://www.phi.kit.edu/img/Figure1_ESRSTM.png',
+  'images/research/quantum-sensing.png': 'https://www.phi.kit.edu/img/QuantumSensing.png',
+  'images/research/single-atom-mri.png': 'https://www.phi.kit.edu/img/MRI.png',
+  'images/research/hyperfine.png': 'https://www.phi.kit.edu/img/Figure2_Hyperfine.png',
+  'images/research/coherent-manipulation.png': 'https://www.phi.kit.edu/img/Figure_CoherentManipulaiton.png',
+
   // ---- Join us ------------------------------------------------------------
   'images/join/jonas-und-lovis.jpg': 'https://willkelab.com/wp-content/uploads/2025/09/Jonas_und_Lovis-768x512.jpg',
   'images/join/advertisement-ba-ma.png': 'https://willkelab.com/wp-content/uploads/2025/12/AdvertisementBaMa-1.png'

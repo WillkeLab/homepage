@@ -3,14 +3,17 @@ import Base from '../layouts/Base.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import publications from '../data/publications.json';
 import funding from '../data/funding.json';
+import news from '../data/news.json';
 
 const recentPubs = publications.slice(0, 6);
+const recentNews = news.slice(0, 4);
+const fmtDate = (d) => new Date(d + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 
 <Base title="Home">
   <div
     class="hero"
-    style="background-image: linear-gradient(100deg, rgba(10, 22, 36, 0.35) 0%, rgba(10, 22, 36, 0.12) 45%, rgba(10, 22, 36, 0) 70%), url('/images/home/stm-render.png'), url('/images/home/stm-render.jpg'); background-size: cover; background-position: center;"
+    style="background-image: linear-gradient(100deg, rgba(10, 22, 36, 0.35) 0%, rgba(10, 22, 36, 0.12) 45%, rgba(10, 22, 36, 0) 70%), url('/images/home/stm-render.jpg'); background-size: cover; background-position: center;"
   >
     <div class="container hero-content">
       <h1>WillkeLab</h1>
@@ -38,7 +41,7 @@ const recentPubs = publications.slice(0, 6);
           <p><a class="btn" href="/join-our-team/">Join our team</a></p>
         </div>
         <figure style="margin: 0;">
-          <img src="/images/home/lab.png" alt="The WillkeLab laboratory at KIT with its scanning probe microscopes" onerror="this.parentElement.style.display='none'" />
+          <img src="/images/home/lab.jpg" alt="The WillkeLab laboratory at KIT with its scanning probe microscopes" onerror="this.parentElement.style.display='none'" />
           <figcaption>
             Our laboratory at KIT
           </figcaption>
@@ -63,7 +66,7 @@ const recentPubs = publications.slice(0, 6);
         <em>“It's the little things in life that matter.”</em> ⚛️🔬👀
       </p>
       <figure style="margin: 2.5rem auto 0; max-width: 640px;">
-        <img src="/images/home/ybpc2-self-assembly.png" alt="Self-assembly of ytterbium bis-phthalocyanine molecules on a silver surface" style="border-radius: var(--radius); box-shadow: var(--shadow);" onerror="this.parentElement.style.display='none'" />
+        <img src="/images/home/ybpc2-self-assembly.jpg" alt="Self-assembly of ytterbium bis-phthalocyanine molecules on a silver surface" style="border-radius: var(--radius); box-shadow: var(--shadow);" onerror="this.parentElement.style.display='none'" />
         <figcaption>
           Self-assembly of ytterbium bis-phthalocyanine molecules on a silver surface
         </figcaption>
@@ -72,6 +75,23 @@ const recentPubs = publications.slice(0, 6);
   </section>
 
   <section>
+    <div class="container">
+      <h2 class="section-title">News</h2>
+      <div class="news-list">
+        {recentNews.map((item) => (
+          <article class="news-item">
+            <div class="news-date">{fmtDate(item.date)}</div>
+            <div>
+              <h3>{item.link ? <a href={item.link} target="_blank" rel="noopener">{item.title}</a> : item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
     <div class="container">
       <h2 class="section-title">Recent Publications</h2>
       <div class="grid cols-3">
@@ -83,7 +103,7 @@ const recentPubs = publications.slice(0, 6);
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="container">
       <h2 class="section-title">Our Funding</h2>
       <div class="funding-logos">
