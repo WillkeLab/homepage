@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-07-28",
+    "title": "Targeted Spin-electric Control of Molecules for Quantum Technologies",
+    "summary": "Quantum states in individual magnetic molecules can be steered with an electric voltage instead of a magnetic field. Published in Nature Physics, the result makes the manipulation of molecular spins faster and far more local — a building block for efficient quantum computing and quantum sensing.",
+    "url": "https://www.kit.edu/kit/english/pi_2026_064-spin-electric-control-of-molecules-for-quantum-technologies.php",
+    "source": "KIT Press Release 064/2026",
+    "language": "en",
+    "image": "/images/press/2026-spin-electric-control.jpg",
+    "credit": "Illustration: Paul Greule, KIT"
+  },
+  {
+    "date": "2025-07-08",
+    "title": "Neue Strategie für Quanten-Spin-Engineering vorgestellt",
+    "summary": "Ein Baukasten-Ansatz für molekulare Spin-Qubits: Aus zwei Eisenatomen aufgebaute Doppelmagnete verlängern die Lebensdauer des Qubits um das Fünffache — ein deutlicher Fortschritt für die Quantentechnologien.",
+    "url": "https://www.kit.edu/kit/202507-neue-strategie-fur-quanten-spin-engineering-vorgestellt.php",
+    "source": "KIT News",
+    "language": "de",
+    "image": "/images/press/2025-quantum-spin-engineering.jpg",
+    "credit": "Grafik/Collage: Philip Willke, KIT"
+  },
+  {
+    "date": "2023-09-05",
+    "title": "Research into Accessible Virtual Reality and Quantum Information Processing",
+    "summary": "Two early-career researchers at KIT were awarded ERC Starting Grants. Philip Willke received one for ATOMQUANT, a project on quantum information processing and magnetic sensing at the atomic scale using atomic force microscopy.",
+    "url": "https://www.kit.edu/kit/english/pi_2023_067_research-into-accessible-virtual-reality-and-quantum-information-processing.php",
+    "source": "KIT Press Release 067/2023",
+    "language": "en",
+    "image": "/images/press/2023-erc-starting-grant.jpg",
+    "credit": "Photos: Tanja Meißner, KIT; Philip Willke, private"
+  }
+]

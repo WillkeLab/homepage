@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import releases from '../data/press-releases.json';
+
+// Newest first — the order inside press-releases.json does not matter.
+const sorted = [...releases].sort((a, b) => (a.date < b.date ? 1 : -1));
+
+const languageLabel = { de: 'in German', en: 'in English' };
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+---
+
+<Base
+  title="Press Releases"
+  description="KIT press releases and news items covering research from the WillkeLab — Quantum Systems on Surfaces."
+>
+  <section>
+    <div class="container">
+      <h1 class="section-title" style="margin-top: 0;">Press Releases</h1>
+      <p class="lead">
+        Press releases and news items published by KIT about our work. Each
+        entry links to the full text on kit.edu.
+      </p>
+
+      <div class="grid cols-2" style="margin-top: 2.5rem;">
+        {sorted.map((item) => (
+          <article class="card press-card">
+            {item.image && (
+              <figure class="press-figure">
+                <a href={item.url} target="_blank" rel="noopener">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    onerror="this.closest('.press-figure').style.display='none'"
+                  />
+                </a>
+                {item.credit && <figcaption>{item.credit}</figcaption>}
+              </figure>
+            )}
+            <div class="card-body">
+              <p class="press-meta">
+                <time datetime={item.date}>{formatDate(item.date)}</time>
+                {item.source && <span class="press-source">{item.source}</span>}
+                {item.language && item.language !== 'en' && (
+                  <span class="press-lang">{languageLabel[item.language] ?? item.language}</span>
+                )}
+              </p>
+              <h3>
+                <a href={item.url} target="_blank" rel="noopener">{item.title}</a>
+              </h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">{item.summary}</p>
+              <div class="links" style="display: flex; gap: 1rem; font-size: 0.9rem;">
+                <a href={item.url} target="_blank" rel="noopener">Read on kit.edu ↗</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

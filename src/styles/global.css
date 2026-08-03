@@ -154,6 +154,34 @@ nav.main-nav a {
 nav.main-nav a:hover { background: var(--color-accent-light); text-decoration: none; }
 nav.main-nav a.active { color: var(--color-accent); }
 
+/* Dropdown submenus (a nav item with `children` in Base.astro) */
+nav.main-nav li { position: relative; }
+nav.main-nav .caret {
+  font-size: 0.7em;
+  margin-left: 0.3rem;
+  vertical-align: 0.1em;
+  opacity: 0.65;
+}
+nav.main-nav .submenu {
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 0.35rem;
+  z-index: 60;
+}
+/* :focus-within keeps the menu usable with the keyboard */
+nav.main-nav li.has-submenu:hover > .submenu,
+nav.main-nav li.has-submenu:focus-within > .submenu { display: flex; }
+nav.main-nav .submenu a { font-weight: 500; white-space: nowrap; }
+
 .nav-toggle { display: none; }
 
 @media (max-width: 980px) {
@@ -182,6 +210,18 @@ nav.main-nav a.active { color: var(--color-accent); }
   }
   nav.main-nav.open { display: block; }
   nav.main-nav ul { flex-direction: column; padding: 0.5rem 1rem 1rem; }
+  /* On phones the submenu is always expanded and simply indented */
+  nav.main-nav .caret { display: none; }
+  nav.main-nav .submenu {
+    display: flex;
+    position: static;
+    min-width: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 0 0 0 1rem;
+  }
+  nav.main-nav .submenu a { font-size: 0.9rem; }
 }
 
 /* --------------------------------------------------------------------------
@@ -344,6 +384,129 @@ nav.main-nav a.active { color: var(--color-accent); }
 }
 .research-fig figcaption { text-align: left; margin-top: 0.7rem; }
 
+/* Research page — theme overview cards */
+.theme-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin-top: 3rem;
+}
+.theme-nav a {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.4rem;
+  color: var(--color-text);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.theme-nav a:hover {
+  text-decoration: none;
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+.theme-nav .num {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+  margin-bottom: 0.4rem;
+}
+.theme-nav strong { display: block; font-size: 1.08rem; margin-bottom: 0.45rem; }
+.theme-nav p { margin: 0; font-size: 0.9rem; color: var(--color-text-muted); }
+
+/* Research page — theme sections */
+.theme-kicker {
+  text-align: center;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+/* offset for the sticky header when jumping to a theme anchor */
+section[id] { scroll-margin-top: 90px; }
+
+/* Research page — topic blocks (used by every research area)
+   <article class="topic"> figure + text side by side; the sides alternate
+   automatically. Add .topic--wide for panoramic multi-panel figures that need
+   more width, and .topic-media--small for low-resolution figures that should
+   not be blown up. */
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 2.8rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+.topic--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* on flipped rows the figure sits in the second column, so swap the ratio too */
+.topic:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); }
+.topic--wide:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.topic + .topic {
+  border-top: 1px solid var(--color-border);
+  padding-top: 3rem;
+}
+/* alternate the image side so the page does not read as a single column */
+.topic:nth-of-type(even) .topic-media { order: 2; }
+.topic-media { margin: 0; }
+.topic-media img {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.topic-media--small img { max-width: 340px; margin: 0 auto; }
+.topic-media figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.topic-body h3 { margin: 0 0 0.6rem; font-size: 1.3rem; }
+.topic-body p { margin: 0 0 0.9rem; }
+.topic-body p:last-child { margin-bottom: 0; }
+.partners { font-size: 0.9rem; color: var(--color-text-muted); }
+
+/* Research page — key publication lists */
+.key-papers-title {
+  margin: 3rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.key-papers {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+.key-papers li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.key-papers a { font-size: 0.97rem; font-weight: 600; }
+.key-papers span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .theme-nav { grid-template-columns: minmax(0, 1fr); }
+  .topic,
+  .topic--wide { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .topic:nth-of-type(even) .topic-media { order: 0; }
+}
+
 /* Software & Tools cards */
 .tool-card {
   display: grid;
@@ -443,6 +606,44 @@ figcaption {
   transition: filter 0.15s ease, opacity 0.15s ease;
 }
 .funding-logos img:hover { filter: none; opacity: 1; }
+
+/* Press releases */
+.press-figure { margin: 0; }
+/* `contain` rather than `cover`: press illustrations must not be cropped */
+.press-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--color-bg-alt);
+}
+.press-figure figcaption {
+  padding: 0.45rem 1.25rem 0;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+.press-card h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.press-card h3 a { color: var(--color-text); }
+.press-card h3 a:hover { color: var(--color-accent); }
+.press-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+.press-meta time { font-weight: 600; color: var(--color-accent); }
+.press-source::before { content: "·"; margin-right: 0.5rem; }
+.press-lang {
+  background: var(--color-accent-light);
+  color: #00695c;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-weight: 600;
+  font-size: 0.76rem;
+}
 
 /* Video embeds */
 .video-embed {

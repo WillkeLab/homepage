@@ -1,167 +1,548 @@
 ---
 import Base from '../layouts/Base.astro';
+import publications from '../data/publications.json';
+
+// Key papers are referenced by their exact title in publications.json so that
+// links, journals and years stay in sync with the publication list. A typo
+// fails the build instead of silently dropping a paper.
+function cite(title: string) {
+  const p = publications.find((x) => x.title === title);
+  if (!p) {
+    throw new Error(`research.astro: no publication titled "${title}" in publications.json`);
+  }
+  return { title: p.title, reference: p.reference, href: p.doi ?? p.arxiv };
+}
+
+// Inline references in the running text use this so every citation on the page
+// points at the same URL as the publication list. Papers by other groups that
+// are not in publications.json are linked by DOI directly.
+const link = (title: string) => cite(title).href;
+
+const spinPapers = [
+  'Atomic-Scale Quantum Control of Single Spin Defects in a Two-Dimensional Semiconductor',
+  'Single-shot readout of the nuclear spin of an on-surface atom',
+  'Coherent spin dynamics between electron and nucleus within a single atom',
+  'Experimental determination of a single atom ground state orbital through hyperfine anisotropy',
+  'On the interpretation of Hahn echo measurements in electron spin resonance scanning tunneling microscopy',
+  'Magnetic resonance imaging of single atoms on a surface',
+  'Hyperfine interaction of individual atoms on a surface',
+  'Probing quantum coherence in single atom electron spin resonance'
+].map(cite);
+
+const molecularPapers = [
+  'Exchange-mediated spin–electric control of single molecules on surfaces',
+  'Electrical Spin Pumping in Exchange-coupled Molecules',
+  'An electrically controlled single molecule spin switch',
+  'Quantum Spin-Engineering in On-Surface Molecular Ferrimagnets',
+  'Probing Magnetism in Self-Assembled Organometallic Complexes Using Kondo Spectroscopy',
+  'Electron spin resonance of single iron phthalocyanine molecules and role of their non-localized spins in magnetic interactions',
+  'Coherent Spin Control of Single Molecules on a Surface'
+].map(cite);
+
+const themes = [
+  {
+    id: 'single-spin-resonance',
+    label: 'Single Spin Resonance',
+    blurb: 'Magnetic resonance on one spin at a time — sensing, hyperfine structure and coherent control of atoms and of defects in 2D materials.'
+  },
+  {
+    id: 'molecular-quantum-prototyping',
+    label: 'Molecular Quantum Prototyping',
+    blurb: 'The STM as an atomic workbench: building, initializing and switching molecular quantum units and testing how they talk to their environment.'
+  },
+  {
+    id: 'instrument-development',
+    label: 'Instrument Development',
+    blurb: 'The machines behind the physics — a quantum-ready ESR-STM, a self-driving STM lab, and a scanning quantum defect microscope.'
+  }
+];
 ---
 
-<Base title="Research" description="Research of the WillkeLab at KIT: electron spin resonance in the scanning tunneling microscope (ESR-STM), quantum sensing, single-atom nuclear spins, and coherent control of atomic and molecular spins on surfaces.">
+<Base
+  title="Research"
+  description="Research of the WillkeLab at KIT: single spin resonance in the scanning tunneling microscope, molecular quantum prototyping, and the development of quantum-ready scanning probe instrumentation."
+>
   <section>
     <div class="container">
       <h1 class="section-title" style="margin-top: 0;">Research</h1>
       <p class="lead">
         We explore and control quantum spin systems at the ultimate size limit —
-        individual atoms and molecules on surfaces — by combining electron spin
-        resonance (ESR) with scanning tunneling microscopy (STM). The sections
-        below introduce the technique and the research directions it enables.
+        single atoms, molecules and defects on surfaces — by combining electron
+        spin resonance (ESR) with scanning probe microscopy. Our work runs along
+        three connected lines: the physics of individual spins, the prototyping
+        of molecular quantum units, and the instruments that make both possible.
       </p>
+
+      <nav class="theme-nav" aria-label="Research areas">
+        {themes.map((t, i) => (
+          <a href={`#${t.id}`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <strong>{t.label}</strong>
+            <p>{t.blurb}</p>
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
 
-  <section class="alt">
+  <!-- =================== 01 — Single Spin Resonance ==================== -->
+  <!-- Every research area uses the same building block: <article class="topic">
+       with a figure on one side and the text on the other. The sides alternate
+       automatically, so adding or removing a topic needs no other change. -->
+  <section class="alt" id="single-spin-resonance">
     <div class="container">
-      <h2 class="section-title">Single-Atom Electron Spin Resonance</h2>
-      <p>
-        In 2015, ESR on individual magnetic atoms on surfaces was implemented in
-        a scanning tunneling microscope for the first time
-        [<a href="https://doi.org/10.1126/science.aad8038" target="_blank" rel="noopener">Baumann <em>et al.</em>, Science 350 (2015)</a>],
-        a major step towards quantum-coherent control of single spins.
+      <p class="theme-kicker">Research area 01</p>
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Single Spin Resonance</h2>
+      <p class="lead">
+        A single spin is the smallest possible magnet — and, in principle, the
+        smallest possible quantum bit and magnetic-field sensor. We use it as
+        all three.
       </p>
-      <p>
-        A single magnetic atom is placed on a thin insulating film of magnesium
-        oxide (MgO) and imaged by STM at low temperature (~1&nbsp;K) in
-        ultra-high vacuum. The MgO film decouples the atomic spin from the
-        conduction electrons of the silver substrate underneath, protecting its
-        magnetic properties. The spin states |0⟩ and |1⟩ of the atom are
-        Zeeman-split by an external magnetic field. To perform ESR, a
-        radiofrequency (RF) voltage applied to the STM junction coherently
-        drives the spin, and the change in state population at the resonance
-        frequency f₀ is detected through a spin-polarized tip that acts as an
-        atomic-scale spin filter. Notably, this technique exceeds the energy
-        resolution of conventional STM spectroscopy by roughly a factor of
-        1000, reaching ~10&nbsp;neV
-        [<a href="https://doi.org/10.1126/sciadv.aaq1543" target="_blank" rel="noopener">Willke <em>et al.</em>, Sci. Adv. 4 (2018)</a>].
-      </p>
-      <figure class="research-fig">
-        <img src="/images/research/esr-stm-setup.png" alt="Schematic of single-atom electron spin resonance in an STM and ESR spectrum" loading="lazy" onerror="this.parentElement.style.display='none'" />
-        <figcaption>
-          <strong>Fig. 1</strong> — Single-atom ESR. Magnetic atoms are deposited
-          on bilayer MgO on a silver crystal; a radiofrequency voltage
-          V<sub>RF</sub> added to the junction drives the Zeeman-split spin, and
-          the resonance appears as a change ΔI in the spin-polarized tunnel
-          current.
-        </figcaption>
-      </figure>
+
+      <article class="topic topic--wide">
+        <figure class="topic-media">
+          <img src="/images/research/esr-stm-setup.png" alt="Schematic of single-atom electron spin resonance in an STM and an ESR spectrum" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Magnetic atoms sit on bilayer MgO on a silver crystal; a
+            radiofrequency voltage V<sub>RF</sub> added to the junction drives
+            the Zeeman-split spin, and the resonance appears as a change ΔI in
+            the spin-polarized tunnel current.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>ESR in the scanning tunneling microscope</h3>
+          <p>
+            A magnetic atom is placed on a thin insulating film of magnesium
+            oxide (MgO) and imaged by STM at low temperature in ultra-high
+            vacuum. The MgO decouples the atomic spin from the conduction
+            electrons of the silver substrate underneath, protecting its
+            magnetic properties.
+          </p>
+          <p>
+            An external magnetic field Zeeman-splits the spin states |0⟩ and
+            |1⟩; a radiofrequency voltage applied to the junction then drives
+            the spin coherently, and the change in state population is read out
+            through a spin-polarized tip acting as an atomic-scale spin filter.
+            The scheme, first demonstrated in 2015
+            [<a href="https://doi.org/10.1126/science.aad8038" target="_blank" rel="noopener">Baumann <em>et al.</em>, Science 350 (2015)</a>],
+            exceeds the energy resolution of conventional STM spectroscopy by
+            roughly three orders of magnitude, reaching ~10&nbsp;neV
+            [<a href={link('Probing quantum coherence in single atom electron spin resonance')} target="_blank" rel="noopener">Willke <em>et al.</em>, Sci. Adv. 4 (2018)</a>].
+          </p>
+        </div>
+      </article>
+
+      <article class="topic topic--wide">
+        <figure class="topic-media">
+          <img src="/images/research/quantum-sensing.png" alt="A single atom used as a quantum sensor, with dipolar splitting of its ESR line" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            A single Fe atom as a quantum sensor: the dipolar field of a nearby
+            target atom splits the sensor's ESR line by Δf, encoding the
+            target's spin state and magnetic moment.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Quantum sensing with a single atom</h3>
+          <p>
+            The resonance frequency of an atom responds to any local magnetic
+            field, so one atom can sense the magnetic environment around it.
+            The combination of energy and spatial resolution makes the weak
+            dipolar coupling between individual atoms measurable
+            [<a href="https://www.nature.com/articles/nnano.2017.18" target="_blank" rel="noopener">Choi <em>et al.</em>, Nat. Nanotechnol. 12 (2017)</a>]:
+            the ESR line of a sensor atom splits into two peaks that encode the
+            spin state of a nearby target, and the splitting follows the r⁻³
+            law of dipolar interaction.
+          </p>
+          <p>
+            This determines magnetic moments to better than
+            0.01&nbsp;μ<sub>B</sub> and revealed spin lifetimes of several hours
+            for single holmium atoms
+            [<a href="https://doi.org/10.1038/nature21371" target="_blank" rel="noopener">Natterer <em>et al.</em>, Nature 543 (2017)</a>].
+            Below about one nanometre, exchange interaction takes over
+            [<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.227206" target="_blank" rel="noopener">Yang <em>et al.</em>, PRL 119 (2017)</a>].
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media">
+          <img src="/images/research/single-atom-mri.png" alt="Magnetic resonance imaging of a single atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Atomic-scale MRI: STM topography of a single Ti atom (left) and the
+            spatially resolved ESR signal (right), highlighting the resonant
+            interaction with the magnetic tip.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Magnetic resonance imaging of single atoms</h3>
+          <p>
+            The magnetic tip interacts with the atomic spin as well, shifting
+            the resonance with tip position. Turning that around — scanning the
+            tip over the spin rather than placing a second atom next to it —
+            establishes magnetic resonance imaging at the atomic scale
+            [<a href={link('Magnetic resonance imaging of single atoms on a surface')} target="_blank" rel="noopener">Willke <em>et al.</em>, Nat. Phys. 15 (2019)</a>].
+          </p>
+          <p>
+            The resulting maps resolve the three-dimensional magnetic
+            interaction between surface spin and tip with a spatial resolution
+            one to two orders of magnitude beyond other scanning-field-gradient
+            techniques, and let the tip field itself be characterized and used
+            as a controlled, local magnetic gradient
+            [<a href={link('Tuning Single-Atom Electron Spin Resonance in a Vector Magnetic Field')} target="_blank" rel="noopener">Willke <em>et al.</em>, Nano Lett. 19 (2019)</a>].
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media">
+          <img src="/images/research/hyperfine.png" alt="Hyperfine spectra of individual titanium isotopes and nuclear spin pumping in a copper atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Hyperfine interaction of single atoms: distinct ESR multiplets for
+            ⁴⁸Ti (I = 0), ⁴⁷Ti (I = 5/2) and ⁴⁹Ti (I = 7/2), and
+            current-induced nuclear polarization of a single Cu atom.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Nuclear spins inside single atoms</h3>
+          <p>
+            The energy resolution reaches far enough to resolve the hyperfine
+            coupling of an individual atom
+            [<a href={link('Hyperfine interaction of individual atoms on a surface')} target="_blank" rel="noopener">Willke <em>et al.</em>, Science 362 (2018)</a>] —
+            the first detection of single-atom nuclear spins in an STM, which
+            makes isotopes distinguishable one atom at a time. Because the
+            hyperfine splitting reflects the electronic ground state, its
+            anisotropy reveals which orbital the unpaired electron occupies
+            [<a href={link('Experimental determination of a single atom ground state orbital through hyperfine anisotropy')} target="_blank" rel="noopener">Farinacci <em>et al.</em>, Nano Lett. 22 (2022)</a>],
+            and moving an atom to a different binding site on MgO changes the
+            spectrum accordingly.
+          </p>
+          <p>
+            The nuclear spin is not only observable but controllable: a
+            spin-polarized tunnel current pumps it far from thermal equilibrium
+            via spin-transfer torque
+            [<a href={link('Electrically controlled nuclear polarization of individual atoms')} target="_blank" rel="noopener">Yang <em>et al.</em>, Nat. Nanotechnol. 13 (2018)</a>],
+            electron and nuclear spin exchange coherence within a single atom
+            [<a href={link('Coherent spin dynamics between electron and nucleus within a single atom')} target="_blank" rel="noopener">Veldman <em>et al.</em>, Nat. Commun. 15 (2024)</a>],
+            and the nuclear state can be read out in a single shot rather than
+            as an ensemble average
+            [<a href={link('Single-shot readout of the nuclear spin of an on-surface atom')} target="_blank" rel="noopener">Stolte <em>et al.</em>, Nat. Commun. 16 (2025)</a>] —
+            the ingredients of a long-lived quantum memory attached to each
+            atom.
+          </p>
+        </div>
+      </article>
+
+      <article class="topic topic--wide">
+        <figure class="topic-media">
+          <img src="/images/research/coherent-manipulation.png" alt="Rabi oscillations and Hahn echo measurements on a single atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Coherent control: Rabi oscillations of a single Ti spin at
+            different RF amplitudes, and a Hahn-echo sequence with the
+            corresponding trajectory on the Bloch sphere.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Coherent control</h3>
+          <p>
+            With pulsed ESR the spin can be driven rather than merely detected:
+            Rabi oscillations show controlled rotation of the state vector, and
+            Hahn-echo sequences measure phase coherence times on the order of
+            hundreds of nanoseconds
+            [<a href={link('Coherent spin manipulation of individual atoms on a surface')} target="_blank" rel="noopener">Yang <em>et al.</em>, Science 366 (2019)</a>;
+            <a href={link('Probing quantum coherence in single atom electron spin resonance')} target="_blank" rel="noopener">Willke <em>et al.</em>, Sci. Adv. 4 (2018)</a>].
+          </p>
+          <p>
+            What limits them is the same tunneling current that provides the
+            readout — and it also shapes how such an echo has to be read in the
+            first place
+            [<a href={link('On the interpretation of Hahn echo measurements in electron spin resonance scanning tunneling microscopy')} target="_blank" rel="noopener">Greule <em>et al.</em>, arXiv (2026)</a>].
+            Understanding — and eventually escaping — that trade-off between
+            measurement and coherence is a running theme of our work.
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media topic-media--small">
+          <img src="/images/publications/mos2-spin-defects.jpg" alt="Single spin defects in a two-dimensional semiconductor imaged by STM" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Atomic-scale quantum control of a single spin defect in a
+            two-dimensional semiconductor.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Spin defects in two-dimensional semiconductors</h3>
+          <p>
+            Atoms on MgO are an almost ideal model system, but a technology
+            needs spins that live inside a material. Point defects in
+            two-dimensional semiconductors are a promising candidate: they are
+            intrinsic to the host, they can be created and positioned during
+            growth, and the surrounding lattice can be engineered.
+          </p>
+          <p>
+            We have extended atomic-scale quantum control to single spin
+            defects in a 2D semiconductor, combining STM imaging of the
+            individual defect with resonant driving of its spin
+            [<a href={link('Atomic-Scale Quantum Control of Single Spin Defects in a Two-Dimensional Semiconductor')} target="_blank" rel="noopener">Au-Yeung <em>et al.</em>, arXiv (2026)</a>] —
+            a route from single-atom model systems towards spin qubits embedded
+            in a real solid-state host.
+          </p>
+        </div>
+      </article>
+
+      <p class="key-papers-title">Key publications</p>
+      <ul class="key-papers">
+        {spinPapers.map((p) => (
+          <li>
+            <a href={p.href} target="_blank" rel="noopener">{p.title}</a>
+            <span>{p.reference}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
+  <!-- ============== 02 — Molecular Quantum Prototyping ================= -->
+  <section id="molecular-quantum-prototyping">
+    <div class="container">
+      <p class="theme-kicker">Research area 02</p>
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Molecular Quantum Prototyping</h2>
+      <p class="lead">
+        Molecules are chemistry's answer to the qubit: identical by
+        construction, tunable by design, and in principle manufacturable in
+        bulk. We treat the microscope as an atomic workbench — assembling
+        individual molecules into designed structures, addressing them
+        electrically through the tunnel junction, and interrogating them with
+        magnetic resonance. A candidate architecture can be built, driven,
+        measured and discarded within a single experiment, long before anyone
+        has to build a million of them.
+      </p>
+
+      <article class="topic">
+        <figure class="topic-media topic-media--small">
+          <img src="/images/research/molecular-quantum-units.png" alt="A molecular double magnet and the Rabi map of its extended coherence" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            A molecular double magnet built from iron phthalocyanine and an
+            additional iron atom, and the resulting Rabi oscillations as a
+            function of drive amplitude and pulse width.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Building better molecular quantum units</h3>
+          <p>
+            The first question is what to build. Coupling a magnetic molecule to
+            a second, deliberately chosen magnetic partner turns it into an
+            on-surface molecular ferrimagnet whose level structure — and with it
+            its coherence — is engineered rather than inherited: in double-magnet
+            structures assembled from iron phthalocyanine and additional iron
+            atoms, this extended the qubit lifetime severalfold
+            [<a href={link('Quantum Spin-Engineering in On-Surface Molecular Ferrimagnets')} target="_blank" rel="noopener">Huang <em>et al.</em>, Nat. Commun. 16, 5208 (2025)</a>].
+          </p>
+          <p>
+            Complementary spectroscopy of self-assembled organometallic
+            complexes tells us how much magnetic moment survives contact with a
+            surface
+            [<a href={link('Probing Magnetism in Self-Assembled Organometallic Complexes Using Kondo Spectroscopy')} target="_blank" rel="noopener">Huang <em>et al.</em>, ACS Nano 19 (2025)</a>],
+            and how delocalized the molecular spin really is
+            [<a href={link('Electron spin resonance of single iron phthalocyanine molecules and role of their non-localized spins in magnetic interactions')} target="_blank" rel="noopener">Zhang <em>et al.</em>, Nat. Chem. 14 (2022)</a>].
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media topic-media--small">
+          <img src="/images/research/molecular-spin-pumping.png" alt="Two exchange-coupled molecules on MgO driven electrically through a spin-polarized tip" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            Two exchange-coupled molecular spins S<sub>A</sub> and S<sub>B</sub>
+            on MgO/Ag(100): the exchange J turns the voltage at the junction
+            into a handle on the molecular spin state.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Electrical initialization and control</h3>
+          <p>
+            A useful quantum unit must be set into a defined state and driven
+            without a bulky field coil next to it. Through the exchange
+            interaction with a nearby spin, an electric voltage becomes an
+            effective handle on the molecular spin — spin–electric control that
+            is faster and far more local than magnetic driving
+            [<a href={link('Exchange-mediated spin–electric control of single molecules on surfaces')} target="_blank" rel="noopener">Greule <em>et al.</em>, Nat. Phys. (2026)</a>].
+            Coherent driving of a molecular spin on a surface was established
+            earlier in this way
+            [<a href={link('Coherent Spin Control of Single Molecules on a Surface')} target="_blank" rel="noopener">Willke <em>et al.</em>, ACS Nano 15 (2021)</a>].
+          </p>
+          <p>
+            The same coupling lets a spin-polarized current pump the molecular
+            spin out of equilibrium, giving electrical state initialization at
+            the level of a single molecule
+            [<a href={link('Electrical Spin Pumping in Exchange-coupled Molecules')} target="_blank" rel="noopener">Greule <em>et al.</em>, arXiv (2026)</a>].
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media topic-media--small">
+          <img src="/images/research/molecular-spin-switch.png" alt="STM images and ESR spectra of a molecule switched between two magnetic configurations" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <figcaption>
+            A single-molecule spin switch: a voltage pulse toggles the molecule
+            between two configurations, shifting its resonance between
+            f₀<sup>A</sup> and f₀<sup>B</sup>.
+          </figcaption>
+        </figure>
+        <div class="topic-body">
+          <h3>Switches and the molecular environment</h3>
+          <p>
+            Beyond driving a fixed spin, molecules can change their magnetic
+            state altogether. We demonstrated a single-molecule spin switch in
+            which a voltage pulse toggles the molecule reversibly between two
+            magnetic configurations — the molecular analogue of a bit that can
+            be written and read
+            [<a href={link('An electrically controlled single molecule spin switch')} target="_blank" rel="noopener">Huang <em>et al.</em>, Nat. Commun. 16, 8242 (2025)</a>].
+          </p>
+          <p>
+            The environment — neighbouring molecules, the substrate, the tip
+            itself — is usually treated as what limits all of this, and mapping
+            those interactions, from Kondo screening
+            [<a href={link('Probing Magnetism in Self-Assembled Organometallic Complexes Using Kondo Spectroscopy')} target="_blank" rel="noopener">Huang <em>et al.</em>, ACS Nano 19 (2025)</a>]
+            to the exchange and dipolar coupling between assembled molecules
+            [<a href={link('Electron spin resonance of single iron phthalocyanine molecules and role of their non-localized spins in magnetic interactions')} target="_blank" rel="noopener">Zhang <em>et al.</em>, Nat. Chem. 14 (2022)</a>],
+            tells us which molecular designs stand a chance outside the
+            microscope.
+          </p>
+          <p>
+            But the same environment can be turned into an asset. A deliberately
+            placed neighbouring spin — or a ferromagnetic electrode contacting
+            the molecule — becomes a controlled knob rather than a nuisance,
+            supplying the local exchange field that makes electrical driving and
+            initialization possible in the first place
+            [<a href={link('Exchange-mediated spin–electric control of single molecules on surfaces')} target="_blank" rel="noopener">Greule <em>et al.</em>, Nat. Phys. (2026)</a>].
+            Designing the surroundings of a molecular qubit is therefore as much
+            a part of the prototype as the molecule itself.
+          </p>
+        </div>
+      </article>
+
+      <p class="key-papers-title">Key publications</p>
+      <ul class="key-papers">
+        {molecularPapers.map((p) => (
+          <li>
+            <a href={p.href} target="_blank" rel="noopener">{p.title}</a>
+            <span>{p.reference}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 03 — Instrument Development ===================== -->
+  <section class="alt" id="instrument-development">
+    <div class="container">
+      <p class="theme-kicker">Research area 03</p>
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Instrument Development</h2>
+      <p class="lead">
+        Every result above is limited by a machine. A large part of the group
+        therefore builds the machines: colder, quieter, faster to turn around,
+        and increasingly able to run themselves.
+      </p>
+
+      <article class="topic">
+        <figure class="topic-media">
+          <img src="/images/research/esr-stm-instrument.jpg" alt="The quantum-ready ESR-STM: closed-cycle cryocooler, UHV preparation chamber and dilution-refrigerator STM" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        </figure>
+        <div class="topic-body">
+          <h3>A quantum-ready ESR-STM</h3>
+          <p>
+            Coherent experiments need millikelvin temperatures, a magnetic
+            field, microwave access to the junction and — above all —
+            mechanical and thermal stability over days. Our instrument combines
+            a dilution refrigerator and STM with an ultra-high-vacuum
+            preparation stage, cooled by a closed-cycle cryocooler rather than
+            liquid helium. That takes the cryogen supply out of the experiment
+            entirely, holds conditions stable through long measurement runs, and
+            allows fast warm-up and cool-down cycles, so changing a sample or a
+            tip costs days instead of weeks — all in a deliberately compact
+            design.
+          </p>
+          <p class="partners">
+            Developed together with the
+            <a href="https://www.phi.kit.edu/english/wernsdorfer.php" target="_blank" rel="noopener">Wernsdorfer group</a>
+            at KIT and <a href="https://qinu.de" target="_blank" rel="noopener">Qinu GmbH</a>.
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media">
+          <img src="/images/research/stm-ml-segmentation.png" alt="Neural-network segmentation of STM topographies into substrate, insulating film and unknown regions" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        </figure>
+        <div class="topic-body">
+          <h3>A self-driving STM lab</h3>
+          <p>
+            A scanning probe experiment spends most of its time on work that is
+            essential but not intellectually interesting: finding a clean area
+            of surface, judging whether a tip is good enough, repeating a
+            measurement until the statistics hold. We are automating that layer.
+            Compact encoder–decoder neural networks, trained directly on raw
+            topographic height data, segment an STM image into the regions that
+            matter — bare substrate, insulating film, adsorbates, defects —
+            accurately enough to steer the next measurement.
+          </p>
+          <p>
+            The models are deliberately small, on the order of tens of thousands
+            of parameters, so a new material system can be taught in minutes on
+            a single desktop GPU. Transfer learning makes it cheaper still: a
+            network trained on one surface adapts to a completely different one
+            from roughly a hundred labelled scans. The goal is a microscope that
+            keeps doing useful work while nobody is watching it.
+          </p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <figure class="topic-media">
+          <img src="/images/research/quantum-defect-microscope.png" alt="Scanning quantum defect microscope: a scanning probe tip above a superconducting qubit, sensing a two-level system" loading="lazy" onerror="this.parentElement.style.display='none'" />
+        </figure>
+        <div class="topic-body">
+          <h3>A scanning quantum defect microscope</h3>
+          <p>
+            Superconducting circuits are among the leading platforms for quantum
+            computing, and their performance is degraded by quantum defects — in
+            particular two-level systems (TLS) in the amorphous materials and
+            interfaces of the device. Despite years of work their microscopic
+            identity and spatial distribution remain largely unknown, because
+            the qubit can only report that they are there, not where or what
+            they are.
+          </p>
+          <p>
+            We are building an instrument to look at them directly: a scanning
+            quantum defect microscope that combines atomic force microscopy with
+            superconducting qubit spectroscopy, using the electric field beneath
+            a scanning tip to tune and localize individual two-level systems on
+            a working circuit. If it succeeds, the defects that limit
+            superconducting qubits become visible objects instead of statistical
+            nuisances.
+          </p>
+          <p class="partners">
+            A joint project with Hannes Rotzinger and Johannes Schwenk at KIT,
+            funded 2026–2028 by the Volkswagen Foundation within
+            <em>Pioniervorhaben — Explorationen des unbekannten Unbekannten</em>
+            (<a href="https://projektdatenbank.volkswagenstiftung.de/projekt/0200415" target="_blank" rel="noopener">Quantum Defects Made Visible</a>).
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
   <section>
-    <div class="container">
-      <h2 class="section-title">Quantum Sensing</h2>
-      <p>
-        As in conventional ESR, the atom's resonance frequency f₀ is sensitive
-        to any local magnetic field — so a single atom can serve as a quantum
-        sensor for its magnetic environment. The combination of energy and
-        spatial resolution of ESR-STM makes it possible to measure the weak
-        magnetic dipole–dipole interaction between individual atoms
-        [<a href="https://www.nature.com/articles/nnano.2017.18" target="_blank" rel="noopener">Choi <em>et al.</em>, Nat. Nanotechnol. 12 (2017)</a>]:
-        an ESR spectrum of a sensor atom splits into two peaks that reflect the
-        two spin states of a nearby target atom, and distance-dependent
-        measurements follow the r⁻³ law of dipolar coupling. This determines
-        magnetic moments with a precision better than 0.01&nbsp;μ<sub>B</sub>
-        and revealed, for single holmium atoms, spin lifetimes of several hours
-        [<a href="https://doi.org/10.1038/nature21371" target="_blank" rel="noopener">Natterer <em>et al.</em>, Nature 543 (2017)</a>].
-        At separations below ~1&nbsp;nm, exchange interaction takes over
-        [<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.227206" target="_blank" rel="noopener">Yang <em>et al.</em>, PRL 119 (2017)</a>].
-      </p>
-      <p>
-        The magnetic STM tip itself also interacts with the atomic spin,
-        shifting f₀ with tip position. Turning this around establishes magnetic
-        resonance imaging (MRI) on the atomic scale
-        [<a href="https://doi.org/10.1038/s41567-019-0573-x" target="_blank" rel="noopener">Willke <em>et al.</em>, Nat. Phys. 15 (2019)</a>]
-        — mapping the 3D magnetic interaction between a surface spin and the
-        tip with a spatial resolution one to two orders of magnitude beyond
-        other scanning-field-gradient techniques.
-      </p>
-      <figure class="research-fig">
-        <img src="/images/research/quantum-sensing.png" alt="Single atom as a quantum sensor and ESR spectrum with dipolar splitting" loading="lazy" onerror="this.parentElement.style.display='none'" />
-        <figcaption>
-          <strong>Fig. 2</strong> — A single Fe atom as a quantum sensor: the
-          dipolar field of a nearby target atom splits the sensor's ESR line by
-          Δf, encoding the target's spin state and magnetic moment.
-        </figcaption>
-      </figure>
-      <figure class="research-fig">
-        <img src="/images/research/single-atom-mri.png" alt="Magnetic resonance imaging of a single atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
-        <figcaption>
-          <strong>Fig. 3</strong> — Atomic-scale MRI: STM topography of a single
-          Ti atom (left) and the spatially resolved ESR signal (right)
-          highlighting the resonant interaction with the magnetic tip.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="container">
-      <h2 class="section-title">Single-Atom Nuclear Spins</h2>
-      <p>
-        The energy resolution of ESR-STM even resolves the hyperfine coupling of
-        individual atoms
-        [<a href="https://doi.org/10.1126/science.aat7047" target="_blank" rel="noopener">Willke <em>et al.</em>, Science 362 (2018)</a>] —
-        the first detection of single-atom nuclear spins in an STM, making it
-        possible to distinguish isotopes atom by atom. The hyperfine spectrum
-        depends on the atomic-scale environment: moving an atom to a different
-        binding site on MgO changes its spectrum, giving access to
-        position-dependent information about the electronic ground state.
-        Moreover, the spin-polarized tunnel current can pump the nuclear spin
-        via spin-transfer torque, initializing it far from thermal equilibrium
-        [<a href="https://doi.org/10.1038/s41565-018-0296-7" target="_blank" rel="noopener">Yang <em>et al.</em>, Nat. Nanotechnol. 13 (2018)</a>].
-      </p>
-      <figure class="research-fig">
-        <img src="/images/research/hyperfine.png" alt="Hyperfine spectra of individual titanium isotopes and nuclear spin pumping in copper" loading="lazy" onerror="this.parentElement.style.display='none'" />
-        <figcaption>
-          <strong>Fig. 4</strong> — Hyperfine interaction of single atoms:
-          distinct ESR multiplets for ⁴⁸Ti (I = 0), ⁴⁷Ti (I = 5/2) and ⁴⁹Ti
-          (I = 7/2), and current-induced nuclear polarization of a single Cu
-          atom.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2 class="section-title">Coherent Spin Manipulation</h2>
-      <p>
-        Using pulsed ESR, single atomic spins can be manipulated coherently:
-        Rabi oscillations demonstrate coherent driving of the electron spin,
-        and Hahn-echo measurements yield phase coherence times of ~200&nbsp;ns,
-        limited mostly by nearby tunneling electrons
-        [<a href="https://doi.org/10.1126/science.aay6779" target="_blank" rel="noopener">Yang <em>et al.</em>, Science 366 (2019)</a>;
-        <a href="https://doi.org/10.1126/sciadv.aaq1543" target="_blank" rel="noopener">Willke <em>et al.</em>, Sci. Adv. 4 (2018)</a>].
-      </p>
-      <figure class="research-fig">
-        <img src="/images/research/coherent-manipulation.png" alt="Rabi oscillations and Hahn echo measurements on a single atom" loading="lazy" onerror="this.parentElement.style.display='none'" />
-        <figcaption>
-          <strong>Fig. 5</strong> — Coherent control: Rabi oscillations of a
-          single Ti spin for different RF amplitudes, and Hahn-echo sequence
-          with the corresponding trajectory on the Bloch sphere.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="container">
-      <h2 class="section-title">Current Directions</h2>
-      <p>
-        Building on these techniques, our group at KIT extends quantum-coherent
-        control from single atoms to <strong>molecular spins</strong> — such as
-        electrically controlled molecular spin switches and on-surface
-        molecular ferrimagnets — and to <strong>spin defects in
-        two-dimensional semiconductors</strong>. Within the ERC Starting Grant
-        <em>ATOMQUANT</em>, we develop these atomic-scale platforms towards
-        applications in quantum sensing and quantum information. See our
-        <a href="/publications/">publications</a> for the latest results, and
-        <a href="/join-our-team/">join us</a> if you want to be part of it.
+    <div class="container" style="text-align: center;">
+      <h2 style="margin-bottom: 0.8rem;">Want to work on this?</h2>
+      <p class="lead">
+        These directions are funded through the ERC Starting Grant
+        <em>ATOMQUANT</em> and further projects at KIT. See our
+        <a href="/publications/">publications</a> for the latest results — and
+        if any of it sounds like your kind of problem, come
+        <a href="/join-our-team/">join us</a>.
       </p>
     </div>
   </section>

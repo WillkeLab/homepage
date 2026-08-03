@@ -80,6 +80,7 @@ npm run build        # production build -> dist/
 | Team members               | `src/data/team.json`              |
 | Software & Tools           | `src/data/software.json`          |
 | Media & outreach items     | `src/data/media.json`             |
+| Press releases (KIT links) | `src/data/press-releases.json`    |
 | Funding logos              | `src/data/funding.json`           |
 | Philip Willke CV page      | `src/pages/philipwillke.astro`    |
 | Page text/layout           | `src/pages/*.astro`               |
@@ -90,9 +91,40 @@ Adding a new paper = add one JSON entry to `publications.json` and drop a
 thumbnail into `public/images/publications/`. The homepage automatically shows
 the first six entries as "Recent Publications".
 
+Adding a new KIT press release = add one entry to
+`src/data/press-releases.json`. The page sorts by `date` itself, so the entry
+can go anywhere in the file:
+
+```json
+{
+  "date": "2026-07-28",              // ISO date, drives the sort order
+  "title": "Headline as on kit.edu",
+  "summary": "One or two sentences.",
+  "url": "https://www.kit.edu/...",
+  "source": "KIT Press Release 064/2026",  // optional
+  "language": "en",                  // "de" adds an "in German" tag
+  "image": "/images/press/2026-spin-electric-control.jpg",  // optional
+  "credit": "Illustration: Paul Greule, KIT"                // shown under the image
+}
+```
+
+Press images live in `public/images/press/`. They are displayed with
+`object-fit: contain` so illustrations are never cropped, and a missing file
+simply hides the image instead of showing a broken-image icon. KIT press photos
+must keep their credit line — put it in `credit`.
+
+### Nav dropdowns
+
+`navItems` in `src/layouts/Base.astro` accepts an optional `children` array on
+any entry; that entry then gets a dropdown while its own link stays clickable.
+"Media & Outreach" uses this for the "Press Releases" subpage. On phones the
+submenu is simply shown indented inside the burger menu.
+
 URL paths (`/our-team/`, `/publications/`, `/media-outreach/`,
 `/join-our-team/`) intentionally match the old WordPress slugs, so existing
-links and search results keep working after the domain redirect.
+links and search results keep working after the domain redirect. Pages added
+since the migration (`/research/`, `/software-tools/`, `/press-releases/`) are
+new and have no WordPress counterpart.
 
 > **Proofread note:** the content in `src/data/*.json` was migrated
 > automatically from the old website. Author initials in the publication list

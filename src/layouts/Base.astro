@@ -6,19 +6,39 @@ interface Props {
   description?: string;
 }
 
+interface NavItem {
+  href: string;
+  label: string;
+  children?: { href: string; label: string }[];
+}
+
 const { title, description = 'WillkeLab — Quantum Systems on Surfaces. Research group of Prof. Philip Willke at the Physikalisches Institut, Karlsruhe Institute of Technology (KIT).' } = Astro.props;
 
-const navItems = [
+// Top navigation. Add a `children` array to an item to give it a dropdown —
+// the parent link itself stays clickable and keeps pointing at its own page.
+const navItems: NavItem[] = [
   { href: '/', label: 'Home' },
   { href: '/research/', label: 'Research' },
   { href: '/our-team/', label: 'Our Team' },
   { href: '/publications/', label: 'Publications' },
   { href: '/software-tools/', label: 'Software & Tools' },
-  { href: '/media-outreach/', label: 'Media & Outreach' },
+  {
+    href: '/media-outreach/',
+    label: 'Media & Outreach',
+    children: [
+      { href: '/media-outreach/', label: 'Media & Outreach' },
+      { href: '/press-releases/', label: 'Press Releases' }
+    ]
+  },
   { href: '/join-our-team/', label: 'Join us!' }
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') + '/';
+
+// A parent is highlighted when it — or any of its children — is the current page.
+const isActive = (item: NavItem) =>
+  currentPath === item.href ||
+  (item.children ?? []).some((child) => currentPath === child.href);
 ---
 
 <!doctype html>
@@ -52,10 +72,22 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') + '/';
         <nav class="main-nav">
           <ul>
             {navItems.map((item) => (
-              <li>
-                <a href={item.href} class={currentPath === item.href ? 'active' : ''}>
+              <li class={item.children ? 'has-submenu' : ''}>
+                <a href={item.href} class={isActive(item) ? 'active' : ''}>
                   {item.label}
+                  {item.children && <span class="caret" aria-hidden="true">▾</span>}
                 </a>
+                {item.children && (
+                  <ul class="submenu">
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={child.href} class={currentPath === child.href ? 'active' : ''}>
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
