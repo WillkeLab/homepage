@@ -21,9 +21,10 @@
   {
     "title": "On the interpretation of Hahn echo measurements in electron spin resonance scanning tunneling microscopy",
     "authors": "P. Greule, W. Huang, M. Stark, K. H. Au-Yeung, C. Wolf, S.-H. Phark, A. J. Heinrich, P. Willke",
-    "journal": "arXiv preprint",
-    "reference": "arXiv (2026)",
+    "journal": "New Journal of Physics",
+    "reference": "New J. Phys. 28, 083501 (2026)",
     "year": 2026,
+    "doi": "https://doi.org/10.1088/1367-2630/ae8f6c",
     "arxiv": "https://arxiv.org/abs/2603.26255",
     "image": "/images/publications/hahn-echo.png"
   },
