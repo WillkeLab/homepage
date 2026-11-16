@@ -1,5 +1,15 @@
 [
   {
+    "title": "Electrical spin pumping in exchange-coupled molecules",
+    "authors": "P. Greule, W. Huang, K. H. Au-Yeung, M. Stark, J. Schwenk, C. Sürgers, W. Wernsdorfer, P. Willke",
+    "journal": "Science Advances",
+    "reference": "Science Advances (2026)",
+    "year": 2026,
+    "doi": "https://doi.org/10.1126/sciadv.aei0428",
+    "arxiv": "https://arxiv.org/abs/2605.06450",
+    "image": "/images/publications/electrical-spin-pumping-cover.png"
+  },
+  {
     "title": "Exchange-mediated spin–electric control of single molecules on surfaces",
     "authors": "P. Greule, W. Huang, M. Stark, K. H. Au-Yeung, J. Schwenk, J. Reina-Gálvez, C. Sürgers, W. Wernsdorfer, C. Wolf, P. Willke",
     "journal": "Nature Physics",
@@ -10,15 +20,6 @@
     "image": "/images/publications/exchange-mediated-spin-electric.jpg"
   },
   {
-    "title": "Electrical Spin Pumping in Exchange-coupled Molecules",
-    "authors": "P. Greule, W. Huang, K. H. Au-Yeung, M. Stark, J. Schwenk, C. Sürgers, W. Wernsdorfer, P. Willke",
-    "journal": "arXiv preprint",
-    "reference": "arXiv (2026)",
-    "year": 2026,
-    "arxiv": "https://arxiv.org/abs/2605.06450",
-    "image": "/images/publications/electrical-spin-pumping.jpg"
-  },
-  {
     "title": "On the interpretation of Hahn echo measurements in electron spin resonance scanning tunneling microscopy",
     "authors": "P. Greule, W. Huang, M. Stark, K. H. Au-Yeung, C. Wolf, S.-H. Phark, A. J. Heinrich, P. Willke",
     "journal": "New Journal of Physics",
@@ -26,7 +27,7 @@
     "year": 2026,
     "doi": "https://doi.org/10.1088/1367-2630/ae8f6c",
     "arxiv": "https://arxiv.org/abs/2603.26255",
-    "image": "/images/publications/hahn-echo.png"
+    "image": "/images/publications/Hahn echo_Cover.png"
   },
   {
     "title": "Atomic-Scale Quantum Control of Single Spin Defects in a Two-Dimensional Semiconductor",
